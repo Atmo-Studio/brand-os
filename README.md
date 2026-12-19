@@ -64,7 +64,7 @@ Drag `brand-os.plugin` into Cowork's plugin browser or use **Install from file**
 
 ### Option B: Universal (manual)
 
-Copy the contents of the Brand OS folder into your agent's configuration folder, `.claude/` for most harnesses, so `skills/` lands in its skills directory and `SOUL.md` sits beside it. Keep the layout: the skills read their writing rules from `SOUL.md` two folders up, so a skill copied or linked on its own loses them.
+Copy the contents of the Brand OS folder into your agent's configuration folder, `.claude/` for most harnesses, so `skills/` lands in its skills directory and `SOUL.md` and `STYLE.md` sit beside it. Keep the layout: the skills read their writing rules from `STYLE.md` two folders up, so a skill copied or linked on its own can't reach them. It tells you so, links the file and names where to save it. If your workspace already keeps its own `STYLE.md`, the skills read that one instead.
 
 Brand OS also ships a baseline agent character in `SOUL.md`. If you don't already have your own agent workspace, copy `SOUL.md` into your agent's workspace-level context so the skills have a personality layer to run on. If you already have a CLAUDE.md/AGENTS.md of your own, skip this: your setup takes precedence and the skills layer on top.
 

@@ -16,7 +16,7 @@ license: MIT
 compatibility: The bundled scripts need Node.js 18 or later. Without Node the skill still runs, by hand, and says the library is unchecked.
 metadata:
   author: Atmo Studio
-  version: "0.4.0"
+  version: "0.4.1"
 ---
 
 # design-tokens
@@ -38,10 +38,14 @@ Patterns only.
 
 **An audit request starts at `## Auditing a library`,** not at Step 1.
 
-Every line you write for the user follows `SOUL.md §Writing rules`: the workspace's own `SOUL.md`
-when it has that section, otherwise `../../SOUL.md` from this skill's folder. Read it before you
-answer. No sentence you write carries an em dash, in chat or in a table cell: use a full stop, a
-colon or a comma. Work quietly. Report what was decided and what failed, not which script ran.
+Every line you write for the user follows the writing rules in `STYLE.md`: the workspace's own
+`STYLE.md` when it has one, otherwise `../../STYLE.md` from this skill's folder. If neither exists,
+tell the user once that the writing rules are missing, link
+https://github.com/Atmo-Studio/brand-os/blob/main/STYLE.md, give the full path `../../STYLE.md`
+resolves to from this skill's folder as where to save it, and wait until they save it or say to go
+on without it. Read them before you answer. No sentence you write carries an em dash, in chat or in
+a table cell: use a full stop, a colon or a comma. Work quietly. Report what was decided and what
+failed, not which script ran.
 
 ## What you need before you start
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.4.1 — Writing and Memory
+
+### Improvements
+- **Agent writing standards now live in their own file, `STYLE.md`, beside `SOUL.md`.** Upgrading from an earlier release? Recopy `SOUL.md` and copy `STYLE.md` in beside it, since the old `SOUL.md` still carries the previous rules.
+- **Skills installed on their own call out missing agent writing standards and link to their source.** These standards set how your agents write. Each skill names where to save the file, then waits instead of writing without it.
+- **`session-handover`'s resume prompts are easier for you to read and start the next session better.** Each comes in short labeled parts in your voice, so you can check and edit it before you paste it, and the next session starts from where things stand and how you agreed to work.
+- **`session-handover`'s session logs keep context and decisions better.** Each decision records who made it and when, and the log keeps what was tried and dropped and what was and wasn't checked, so later sessions build on the work instead of reopening it.
+
 ## v0.4.0 — Identity Module
 
 Brand OS can now build a high-quality visual identity from scratch, and make an existing one ready for agentic production. Four new skills, a design agent and a library of design expertise take a brand from its first direction to a production-ready kit, built on your brand knowledge base.

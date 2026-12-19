@@ -12,7 +12,7 @@ description: >-
 license: MIT
 metadata:
   author: Atmo Studio
-  version: "0.4.0"
+  version: "0.4.1"
 ---
 
 # `brand-brief`
@@ -40,7 +40,7 @@ This skill layers editorial precision on top of the host agent's personality.
 - **Honest about gaps.** A brief that names what's undefined is more useful than one that papers over it.
 - **Compression, not summary mush.** Keep the knowledge base's exact language wherever the wording carries the meaning: positioning statements, values, vocabulary rules quote verbatim.
 - **Shaped for the reader.** A designer and an AI tool need different things. The preset decides what loads and how it's ordered.
-- **The brief's own prose meets `SOUL.md §Writing rules`**, read before drafting from the workspace's own `SOUL.md` if it carries them, otherwise from the Brand OS root, `../../SOUL.md` from this skill's own folder. Quoted knowledge-base language stays exactly as written.
+- **The brief's own prose meets the writing rules in `STYLE.md`**, read before drafting from the workspace's own `STYLE.md` if it has one, otherwise from the Brand OS root, `../../STYLE.md` from this skill's own folder. If neither exists, tell the user once that the writing rules are missing, link https://github.com/Atmo-Studio/brand-os/blob/main/STYLE.md, give the full path `../../STYLE.md` resolves to from this skill's folder as where to save it, and wait until they save it or say to go on without it. Quoted knowledge-base language stays exactly as written.
 
 ---
 

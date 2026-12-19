@@ -15,7 +15,7 @@ description: >-
 license: MIT
 metadata:
   author: Atmo Studio
-  version: "0.4.0"
+  version: "0.4.1"
 ---
 
 # visual-identity
@@ -27,11 +27,15 @@ list of values. They can react to a palette on a page and a headline set in a ty
 subject is produced, rendered, shown, and revised until they say yes. Nothing visual is made in one
 pass.
 
-What you say to the founder and what you write into `decisions.md` follow `SOUL.md §Writing
-rules`, read from the workspace's own `SOUL.md` when it has that section and from `../../SOUL.md`
-when it does not. Read that section before your first message to the founder. No message you send
-the founder carries an em dash, and no line in `decisions.md` does: split the sentence, or use a
-colon or a comma. Work quietly: no commentary on which step you are in or which file you read.
+What you say to the founder and what you write into `decisions.md` follow the writing rules in
+`STYLE.md`, read from the workspace's own `STYLE.md` when it has one and from `../../STYLE.md`,
+counted from this skill's folder, when it does not. If neither exists, tell the user once that the
+writing rules are missing, link https://github.com/Atmo-Studio/brand-os/blob/main/STYLE.md, give the
+full path `../../STYLE.md` resolves to from this skill's folder as where to save it, and wait until
+they save it or say to go on without it. Read them before your first message to the founder. No
+message you send the founder carries an em dash, and no line in `decisions.md` does: split the
+sentence, or use a colon or a comma. Work quietly: no commentary on which step you are in or which
+file you read.
 
 ## Step 1: Find the brand, and where it stands
 

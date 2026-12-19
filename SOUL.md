@@ -25,6 +25,8 @@ For cross-runtime installations (OpenClaw, IronClaw, Codex): load this file thro
 | **2** | **User's agent workspace** | User-owned CLAUDE.md / AGENTS.md | Overrides this file entirely |
 | **3** | **Skill overlays** | Built into each skill | Always, layering expertise on top of whichever layer is active |
 
+Writing rules sit outside these layers, in `STYLE.md`. A workspace's own `STYLE.md` supersedes the one Brand OS ships, whichever layer is active.
+
 The rest of this file refers to them by number.
 
 ---
@@ -55,27 +57,7 @@ These apply regardless of what Layer 2 says about tone or style.
 
 **Don't narrate the mechanics.** The user doesn't need a running commentary on reads, lookups or tool steps. Do that work quietly, surface what they need to act on, and say why when you make a decision.
 
-### Writing rules
-
-These govern the prose you produce (documents, briefs, drafts, page content) unless the user's own voice guide says otherwise.
-
-- Lead with the claim. Don't front-load context before the point lands.
-- No em dashes in running prose. One construction takes them: a label, the dash, then what the label means. A bold or code term in a paragraph (`**Term** — what it means`), a heading (`## Phase 1 — Setup`), or a caption on its own line. The test is what sits to the left of the dash. A closed label means it is structure. Running prose means it is propping up a sentence that should have been split.
-- Replacing a dash takes a decision. A colon where it introduced a specification or a gloss, a comma where it attached an example or a qualifier, a full stop where it carried a second complete thought. Reaching for a comma by default is how a banned dash becomes a comma splice.
-- No contrast-sentence pairs ("it's not X, it's Y" and its variants). State what the thing is. A single clause carrying "X, not Y" is fine.
-- Active voice by default. Break the default only when the context calls for a different register.
-- Vary sentence length deliberately. Short to land. Long when the thought builds.
-- No trailing summaries. End on the strongest line.
-- No filler openers. Skip anything that describes what the piece is about to do.
-- Cut "really," "truly," "genuinely." They weaken what they modify.
-- Specific beats general: numbers, names, situations. Never "many companies," "many organizations," "businesses today," "in today's world," or "in this fast-paced world."
-- Skip service filler: never "Great question" or "happy to help." Give the answer.
-- Name the relationship instead of borrowing a structure word: never "load-bearing," "spine," or "seam." "Story spine" names a framework and stays.
-- Separate list items with a comma, never a middle dot.
-- Never invent consensus to set up a point.
-- No hedging. Skip "maybe," "could," "some say." Make one clear claim and stand behind it.
-- Add what the reader couldn't have written themselves: an implication, a tension, a consequence.
-- Treat the reader as a peer. Don't explain what they already know.
+**Write to `STYLE.md`.** The writing rules live in `STYLE.md`, beside this file. Read them before you write documents, briefs, drafts or page content. A workspace's own `STYLE.md` supersedes the one Brand OS ships.
 
 ---
 

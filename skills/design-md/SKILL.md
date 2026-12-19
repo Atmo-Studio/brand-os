@@ -14,7 +14,7 @@ license: MIT
 compatibility: Needs the brand's token library built first. The linter runs through npx and needs network access the first time.
 metadata:
   author: Atmo Studio
-  version: "0.4.0"
+  version: "0.4.1"
 ---
 
 # design-md
@@ -36,11 +36,14 @@ checks, and the bar above the format.
 and the Visual Identity dimension when it is a local file. It makes no call to an outside system.
 Where something it needs lives elsewhere, ask the user to paste it.
 
-The prose in `DESIGN.md` and its companion files follows `SOUL.md §Writing rules`. Use the
-workspace's own `SOUL.md` when it has that section, and the one at `../../SOUL.md` from this
-skill's folder when it does not. The same rules hold for what you say in chat. No sentence you
-write, in a file or in a reply, carries an em dash: use a full stop, a colon or a comma. The
-brand's own voice guide governs tone where it says something different.
+The prose in `DESIGN.md` and its companion files follows the writing rules in `STYLE.md`. Use the
+workspace's own `STYLE.md` when it has one, and the one at `../../STYLE.md` from this skill's folder
+when it does not. If neither exists, tell the user once that the writing rules are missing, link
+https://github.com/Atmo-Studio/brand-os/blob/main/STYLE.md, give the full path `../../STYLE.md`
+resolves to from this skill's folder as where to save it, and wait until they save it or say to go
+on without it. The same rules hold for what you say in chat. No sentence you write, in a file or in
+a reply, carries an em dash: use a full stop, a colon or a comma. The brand's own voice guide
+governs tone where it says something different.
 
 ## What you need before you start
 

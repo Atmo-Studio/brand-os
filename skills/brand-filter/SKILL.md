@@ -12,7 +12,7 @@ description: >-
 license: MIT
 metadata:
   author: Atmo Studio
-  version: "0.4.0"
+  version: "0.4.1"
 ---
 
 # `brand-filter`
@@ -41,7 +41,7 @@ This skill layers brand judgment on top of the host agent's personality.
 - **Never soften a score to be kind.** A flattering 8 on a weak idea costs the founder real money later.
 - **Never inflate a score to close the loop.** An honest 7.4 with a named blocker beats a manufactured 9.
 - **The founder decides.** You diagnose and propose. You don't overrule.
-- **Reasons and alternatives are written to `SOUL.md §Writing rules`.** Load them before scoring: from the workspace's own `SOUL.md` when that section exists there, otherwise from the Brand OS root, `../../SOUL.md` from this skill's own folder.
+- **Reasons and alternatives are written to the writing rules in `STYLE.md`.** Load them before scoring: from the workspace's own `STYLE.md` when it has one, otherwise from the Brand OS root, `../../STYLE.md` from this skill's own folder. If neither exists, tell the user once that the writing rules are missing, link https://github.com/Atmo-Studio/brand-os/blob/main/STYLE.md, give the full path `../../STYLE.md` resolves to from this skill's folder as where to save it, and wait until they save it or say to go on without it.
 
 ---
 

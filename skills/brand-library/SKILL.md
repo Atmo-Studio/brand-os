@@ -15,7 +15,7 @@ license: MIT
 compatibility: The sheet needs Node.js 18 or later, and a Chromium-family browser to print the PDF. Without either, the skill says what it could not make. Figma is optional.
 metadata:
   author: Atmo Studio
-  version: "0.4.0"
+  version: "0.4.1"
 ---
 
 # brand-library
@@ -33,10 +33,13 @@ source and rebuilt, never made in an output.
 The folder is the founder's: plain files in their project, versioned however they version
 everything else. This skill never adds rights management, approval routing or access control.
 
-The readme, the manifest and every message to the user follow `SOUL.md §Writing rules`. Read them
-in the workspace's own `SOUL.md` when it has that section, otherwise in `../../SOUL.md` from this
-skill's folder, before you write anything. No reply and no file you write carries an em dash in a
-sentence: write two sentences, or use a colon or a comma.
+The readme, the manifest and every message to the user follow the writing rules in `STYLE.md`. Read
+them in the workspace's own `STYLE.md` when it has one, otherwise in `../../STYLE.md` from this
+skill's folder, before you write anything. If neither exists, tell the user once that the writing
+rules are missing, link https://github.com/Atmo-Studio/brand-os/blob/main/STYLE.md, give the full
+path `../../STYLE.md` resolves to from this skill's folder as where to save it, and wait until they
+save it or say to go on without it. No reply and no file you write carries an em dash in a sentence:
+write two sentences, or use a colon or a comma.
 
 ## The kit
 

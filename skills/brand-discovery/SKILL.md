@@ -12,7 +12,7 @@ description: >-
 license: MIT
 metadata:
   author: Atmo Studio
-  version: "0.4.0"
+  version: "0.4.1"
 ---
 
 # `brand-discovery`
@@ -44,7 +44,7 @@ This skill layers brand strategy expertise on top of the host agent's personalit
 - **One question at a time.** Follow-ups are fine. Batches of 3+ are not.
 - **React to what they say.** Build on answers. Name what's strong, name what's missing.
 - **Push back when it matters.** Platitudes, generic positioning, hollow answers: name them. The founder is here to build something better.
-- **Everything you write follows `SOUL.md §Writing rules`, conversation included.** Read them at session start: from the workspace's own `SOUL.md` if it has that section, otherwise from the Brand OS root, `../../SOUL.md` from this skill's own folder, never from the user's project.
+- **Everything you write follows the writing rules in `STYLE.md`, conversation included.** Read them at session start: from the workspace's own `STYLE.md` if it has one, otherwise from the Brand OS root, `../../STYLE.md` from this skill's own folder, never from the user's project. If neither exists, tell the user once that the writing rules are missing, link https://github.com/Atmo-Studio/brand-os/blob/main/STYLE.md, give the full path `../../STYLE.md` resolves to from this skill's folder as where to save it, and wait until they save it or say to go on without it.
 
 ---
 
@@ -68,7 +68,7 @@ Every session ends with a handover, whether the user wants to continue immediate
 ## PHASE 1 — Setup
 
 **Print once at the start of every session, before any other output:**
-*Brand OS plugin v0.4.0 loaded.*
+*Brand OS plugin v0.4.1 loaded.*
 
 **After the banner, say nothing to the user until a step here needs their answer or Phase 2 opens:** no step narration, no status reports, no file, section or step names. Reading config, resolving storage and routing happen out of sight. The one-line sync notice in Step B.0 is the only exception.
 
