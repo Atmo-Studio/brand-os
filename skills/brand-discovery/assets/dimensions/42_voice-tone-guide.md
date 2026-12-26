@@ -7,7 +7,9 @@ status: not-started
 
 # Voice & Tone Guide
 
-How does this brand write, and how does the writing change by context? Voice is fixed (who the brand is); tone is contextual (how it adapts to the moment without losing character).
+Voice is how a brand sounds everywhere. It comes from who the brand is (its purpose, its values and its personality), so it stays the same on every page and in every channel.
+
+Tone is how that voice adapts to the moment (who's reading, what they need, and what has just happened). A launch announcement and a how-to guide share a voice and differ in tone.
 
 ## Our Voice
 
@@ -17,18 +19,43 @@ How does this brand write, and how does the writing change by context? Voice is 
 
 ## Vocabulary
 
-| We say | We avoid |
-|---|---|
-| [Word or phrase] | [Word or phrase] |
+| We say | We avoid | Why |
+|---|---|---|
+| [Word or phrase] | [Alternative] | [What the choice says about the brand] |
 
 ## Tone Modes
 
-| Mode | When | Sounds Like | Doesn't Sound Like |
-|---|---|---|---|
-| Celebratory | Milestones, wins | [Example phrase] | [What to avoid] |
-| Supportive | Problems, friction | | |
-| Instructional | Onboarding, guides | | |
-| Urgent | Deadlines, action | | |
+### Celebratory
+
+**When:** Milestones, wins
+
+**Sounds like:** [Celebratory example]
+
+**Doesn't sound like:** [What Celebratory gets confused with]
+
+### Supportive
+
+**When:** Problems, friction
+
+**Sounds like:** [Supportive example]
+
+**Doesn't sound like:** [What Supportive gets confused with]
+
+### Instructional
+
+**When:** Onboarding, guides
+
+**Sounds like:** [Instructional example]
+
+**Doesn't sound like:** [What Instructional gets confused with]
+
+### Urgent
+
+**When:** Deadlines, action
+
+**Sounds like:** [Urgent example]
+
+**Doesn't sound like:** [What Urgent gets confused with]
 
 ## Before/After Examples
 

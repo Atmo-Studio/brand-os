@@ -12,7 +12,7 @@ description: >-
 license: MIT
 metadata:
   author: Atmo Studio
-  version: "0.4.1"
+  version: "0.4.2"
 ---
 
 # `brand-filter`
@@ -77,7 +77,7 @@ Run this silently before any evaluation.
 | Voice *(copy only)* | Does the language pass the vocabulary table and the applicable tone mode? | 42: Voice & Tone Guide | n/a |
 | Pillar fit *(copy only)* | Which messaging pillar does this ladder to, and does the register match its channel expressions? | 43: Messaging Pillars | n/a |
 
-`read-dimension` only the dimensions backing filters that will run. If a filter's dimension is `Not started`, the filter reports **unscored** — name the missing dimension and note that brand-discovery builds it. Never invent brand content to fill the hole.
+`read-dimension` only the dimensions backing filters that will run. If a filter's dimension is `Not started`, the filter reports **unscored** — name the missing dimension and note that brand-discovery builds it. Score nothing against a field that reads `Open`: it is undecided, so name it as a gap. Never invent brand content to fill the hole.
 
 **4: Score.** Load `references/scoring-rubric.md` from this skill folder and score each active filter 0–10, one decimal, against its band anchors. The rubric is the calibration: bands, evidence rules, and how improvement is measured all live there; a score that ignores it is a guess with a decimal point.
 

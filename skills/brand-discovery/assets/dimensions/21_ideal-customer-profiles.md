@@ -7,26 +7,50 @@ status: not-started
 
 # Ideal Customer Profiles
 
-Who are we really building for, what are they trying to accomplish functionally, emotionally, and socially, and where they get stuck.
+An ideal customer profile describes a person the brand is built for: what they're trying to get done, how they want to feel, and how they want to be seen. The profiles follow Jobs-to-be-Done, which holds that people hire a product or a service to make progress in their lives (Christensen et al., 2016).
 
-*Based on Jobs-to-be-Done framing: people don't buy products, they hire them to do a job.*
+## ICP 1: [ICP 1 name / role]
 
-## ICP 1: [Name / Role]
+### Context
 
-> **Context** — [Who they are and the situation they're in]
+*Who they are and the situation they're in*
 
-> **Functional Job** — [What they're literally trying to accomplish]
+[ICP 1 context]
 
-> **Emotional Job** — [How they want to feel when it's done]
+### Functional Job
 
-> **Social Job** — [How they want to be perceived by others]
+*What they're literally trying to accomplish*
 
-> *"[A quote that could have come from a real conversation with this person.]"*
+[ICP 1 functional job]
 
-## ICP 2: [Name / Role]
+### Emotional Job
+
+*How they want to feel when it's done*
+
+[ICP 1 emotional job]
+
+### Social Job
+
+*How they want to be perceived by others*
+
+[ICP 1 social job]
+
+### How they might say it
+
+> [ICP 1 quote: a line that could have come from a real conversation with this person]
+
+## ICP 2: [ICP 2 name / role]
 
 *[Same structure. Up to 3 ICPs.]*
 
 ## How to use this page
 
-Portraits inform Brand Positioning, Brand Story, and Messaging Pillars. Pressure-test decisions against a specific portrait, not "our audience".
+Test each decision against one profile at a time.
+
+1. Pick the profile the decision is for.
+2. Check it against that person's functional, emotional and social jobs.
+3. Carry what you learn into the pages that build on it: Brand Positioning for what they need, Brand Story for who the hero is, and Messaging Pillars for the claims that matter to them.
+
+## Sources
+
+1. Christensen, C. M., Hall, T., Dillon, K., & Duncan, D. S. (2016). *Competing against luck*. HarperBusiness.

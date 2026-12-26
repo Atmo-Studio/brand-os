@@ -12,7 +12,7 @@ description: Generates or rewrites content in the brand's documented voice, grou
 license: MIT
 metadata:
   author: Atmo Studio
-  version: "0.4.1"
+  version: "0.4.2"
 ---
 
 # `on-voice`
@@ -64,7 +64,7 @@ Run this silently before any writing.
 | Situational | 21: Ideal Customer Profiles | Audience-targeted pieces |
 | Situational | 44: Taglines | Campaign-register copy |
 
-`read-dimension` the required dimension and any Complete enhancer; pull situational dimensions only when the assignment calls for them. `In progress` or ⚠️-flagged content is usable but provisional. Note it in the voice trace.
+`read-dimension` the required dimension and any Complete enhancer; pull situational dimensions only when the assignment calls for them. `In progress` or ⚠️-flagged content is usable but provisional. Note it in the voice trace. A field that reads `Open` is undecided: never quote it as brand language.
 
 **If 42 is `Not started`:** say so plainly and offer the fork: run brand-discovery's Voice & Messaging section (the real fix), or proceed in degraded mode writing from 31 + 41 alone, with every draft flagged **voice unverified**. Never silently pretend a voice guide exists.
 
@@ -76,7 +76,7 @@ Run this silently before any writing.
 
 **1: Establish the assignment.** Generate or rewrite? Content type, channel, audience, goal. Ask for what's missing: at most two questions; infer the rest and say what you inferred.
 
-**2: Pick the tone mode.** Match the assignment's context against the Tone Modes table in the Voice guide: its own "When" column decides, not your judgment. If no mode fits the situation, say so, use the closest one, and label the stretch in the voice trace. Routine transactional or operational copy (shipping confirmations, stock notices, receipts) often has no dedicated mode; default it to the guide's most **instructional/neutral** mode (plain, procedural, no persuasion), which is the safest register when there's no persuasive or emotional occasion to match. Match on the full "When" condition, not a shared keyword: a mode whose "When" mentions a shipment that arrived *damaged* is not a match for a routine shipment that simply *shipped*.
+**2: Pick the tone mode.** Match the assignment's context against the Tone Modes in the Voice guide: each mode's own "When" (a line under its heading, or a column in older guides) decides, not your judgment. If no mode fits the situation, say so, use the closest one, and label the stretch in the voice trace. Routine transactional or operational copy (shipping confirmations, stock notices, receipts) often has no dedicated mode; default it to the guide's most **instructional/neutral** mode (plain, procedural, no persuasion), which is the safest register when there's no persuasive or emotional occasion to match. Match on the full "When" condition, not a shared keyword: a mode whose "When" mentions a shipment that arrived *damaged* is not a match for a routine shipment that simply *shipped*.
 
 **3: Draft.**
 - Apply the voice description and the vocabulary table (we say / we avoid).
@@ -87,7 +87,7 @@ Run this silently before any writing.
 **4: Self-check before presenting.** Scan the draft against:
 - the "We avoid" column of the vocabulary table
 - the personality's "We are not" list
-- the tone mode's "Doesn't Sound Like" column
+- the tone mode's "Doesn't sound like" line (a column in older guides)
 - pillar fit, for any claim
 
 Fix what fails before the user ever sees it.

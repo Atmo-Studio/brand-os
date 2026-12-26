@@ -1,5 +1,5 @@
 # Brand OS: Storage Contract
-**Last changed in:** 0.4.0
+**Last changed in:** 0.4.2
 
 **The tool-agnostic definition of how Brand OS stores, reads, and writes brand intelligence. Adapters implement this contract; no module may depend on a specific backend. Runtime sources: op implementations live in `skills/brand-discovery/references/adapters/`, the setup/migration agent in `agents/storage-architect.md`. This document is the design spec they conform to.**
 
@@ -113,7 +113,7 @@ Dimension content is expressed in these elements. Each adapter maps them to the 
 | callout | highlighted note | bold-label paragraph (`**Label** — …`) |
 | toggle | collapsible "how to use this page" note | plain trailing section under a heading |
 | quote | verbatim voice-of-customer or field text | blockquote |
-| parallel blocks | side-by-side columns (e.g. one per messaging pillar) | stack sequentially in order |
+| parallel blocks | sibling blocks, one shown at a time or side by side (e.g. one per customer profile or messaging pillar) | stack sequentially in order |
 | external embed | FigJam/Figma/file embed | a labeled link |
 
 ## Storage as a grant (the permission model)

@@ -7,11 +7,11 @@ status: not-started
 
 # Brand Personality
 
-The specific traits that define how this brand should behave across the full range of contexts it shows up in.
+Personality is the set of traits a brand keeps wherever it shows up.
 
 ## Personality Spectrum
 
-The spectrum maps this brand's character across a series of axes to mark the range this brand comfortably inhabits and the territory outside it.
+The spectrum places the brand between pairs of opposite traits and marks the territory it stays out of.
 
 | Trait A | ← ――――― ● ――――― → | Trait B |
 |---|---|---|

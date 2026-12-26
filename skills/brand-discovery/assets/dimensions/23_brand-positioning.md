@@ -7,7 +7,7 @@ status: not-started
 
 # Brand Positioning
 
-An effective positioning will earn the brand a distinctive place in the mind of the audience as to why they are the most relevant choice.
+Positioning is the place a brand holds in its audience's mind, and the reason they'd choose it over the alternatives. This page is internal, and it shapes how the brand is described everywhere else. It follows April Dunford's positioning framework (Dunford, 2019) and ends with a statement in Geoffrey Moore's format (Moore, 1991).
 
 ## Audience Truth
 
@@ -34,7 +34,7 @@ What this brand does differently and what that difference makes possible for the
 
 ## Market Category
 
-How we frame the category matters; it sets the audience's expectations before they've read a word of copy.
+How we frame the category sets the audience's expectations before they've read a word of copy.
 
 > This brand is a [category framing], not a [common misframing]. The distinction matters because [how the framing changes perception and who it attracts].
 
@@ -43,3 +43,8 @@ How we frame the category matters; it sets the audience's expectations before th
 A synthesis of the sections above. The brief that all external copy should trace back to.
 
 > For [specific audience] who want [outcome], [brand] is the [market category] that [unique value]. Unlike [alternatives], [brand] [primary differentiation], so [what becomes possible for the customer].
+
+## Sources
+
+1. Dunford, A. (2019). *Obviously awesome*. Ambient Press.
+2. Moore, G. A. (1991). *Crossing the chasm*. HarperBusiness.

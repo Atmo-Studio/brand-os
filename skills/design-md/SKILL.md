@@ -14,7 +14,7 @@ license: MIT
 compatibility: Needs the brand's token library built first. The linter runs through npx and needs network access the first time.
 metadata:
   author: Atmo Studio
-  version: "0.4.1"
+  version: "0.4.2"
 ---
 
 # design-md
@@ -121,7 +121,8 @@ does not hold. Either way a renamed token breaks the scan, never silently.
   action, border and motion roles: primary and secondary action, text link, button padding, the
   focus ring as `stroke-focus` and `stroke-focus-offset` in its color, and the motion tokens hover
   and press use. Name each action by its role. Take its current label from Messaging Pillars →
-  Calls to action, or ask for it. **Open questions stay out:** they go to `decisions.md → ## Open`.
+  Calls to action, or ask for it when
+  it is missing or reads `Open`. **Open questions stay out:** they go to `decisions.md → ## Open`.
 
 Show the user the Overview and the Do's and Don'ts before going further. Those two carry the
 brand's judgment, and they are the ones a founder corrects. Revise until they say it is right.

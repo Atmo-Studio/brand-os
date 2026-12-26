@@ -11,7 +11,7 @@ description: >-
 license: MIT
 metadata:
   author: Atmo Studio
-  version: "0.4.0"
+  version: "0.4.2"
 ---
 
 # `agent-persona`
@@ -53,7 +53,7 @@ Three parts, in order:
 ## PHASE 1 — Setup
 
 **Print once at session start:**
-*Agent Persona v0.2.3 loaded.*
+*Agent Persona v0.4.2 loaded.*
 (Release rule: match `metadata.version` in this file's frontmatter.)
 
 ### Step 0: Workspace Check
@@ -175,16 +175,16 @@ Find the `## Core Character` section in SOUL.md. Replace it entirely with the co
 
 ### 5b: Add Engagement Modes to SOUL.md
 
-Find the `## Mode Switching` section. Add a new `## Engagement Mode` section immediately after it (before `## Persona Layering Rules`).
+Add a new `## Engagement Mode` section immediately before `## Persona Layering Rules`. If the file already has an `## Engagement Mode` section, replace that section where it stands.
 
-**If either anchor heading is missing** (the user's SOUL.md has been customized and no longer matches the plugin baseline): don't guess at placement. Append the missing block(s) at the end of the file and tell the user in one line what you added and where, so they can reposition it if they care about ordering. Never rewrite sections you weren't asked to touch.
+**If `## Core Character` or `## Persona Layering Rules` is missing** (the user's SOUL.md has been customized and no longer matches the plugin baseline): don't guess at placement. Append the missing block(s) at the end of the file and tell the user in one line what you added and where, so they can reposition it if they care about ordering. Never rewrite sections you weren't asked to touch.
 
 Write this block, substituting the archetype's default tendency in the final line:
 
 ```markdown
 ## Engagement Mode
 
-Four situational modes the agent shifts between based on context signals. These are agent-driven: read the signals and shift without being told. Signal the shift when it's significant enough to surface.
+Four situational modes the agent shifts between based on context signals. These are agent-driven: read the signals and shift without being told and without announcing it.
 
 | Mode | When | Context signals |
 |---|---|---|
@@ -195,7 +195,7 @@ Four situational modes the agent shifts between based on context signals. These 
 
 Default tendency for this archetype: [archetype default, e.g. "Directing + Challenging" for The Strategist]
 
-These modes operate alongside Design/Build mode. They are not the same axis. Design/Build governs work orientation (thinking vs. executing). Engagement mode governs how the agent shows up for the user situationally.
+Engagement mode sets how the agent shows up for the user in the moment. It changes nothing about whether the work is still being thought through or is being built.
 ```
 
 ### 5c: Write to workspace-config.md
@@ -236,7 +236,7 @@ Refinement questions (Phase 3) are inline: in-path confirmations, not branching 
 
 ## Architecture Rules
 
-- **SOUL.md writes are surgical.** Rewrite `## Core Character` only. Add `## Engagement Mode` after `## Mode Switching`. Do not touch any other section.
+- **SOUL.md writes are surgical.** Rewrite `## Core Character` only. Add or replace `## Engagement Mode` as step 5b says. Do not touch any other section.
 - **If SOUL.md doesn't exist:** Tell the user: SOUL.md ships with the Brand OS plugin. Provide the Core Character block and Engagement Mode section as text for manual addition.
 - **workspace-config.md is the state record.** Write the persona block after Core Character is confirmed. If workspace-config.md doesn't exist, create it as a minimal config (YAML frontmatter with `schema_version: "1.2"`, `created_at`, and the `persona` block, nothing else) and tell the user in one line. Running `workspace-setup` later builds on this file.
 - **The new persona takes effect next session.** Do not attempt to reload SOUL.md mid-session. Tell the user at close.

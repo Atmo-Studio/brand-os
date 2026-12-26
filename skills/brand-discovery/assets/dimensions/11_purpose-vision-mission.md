@@ -7,7 +7,7 @@ status: not-started
 
 # Purpose, Vision & Mission
 
-This is the foundation of the brand. Purpose is why. Vision is where. Mission is what. A healthy brand can trace any major decision back through all three without contradiction.
+This is the foundation of the brand. It follows Simon Sinek's Golden Circle (Sinek, 2009): purpose is *why*, vision is *how*, and mission is *what*. A healthy brand can trace any major decision back through all three without contradiction.
 
 ## Brand purpose
 
@@ -26,3 +26,7 @@ A visualization of the mission that sets an internal guidepost for the brand's a
 An ambitious goal to achieve the purpose. What this brand actually does, for whom, toward what outcome. What the brand is committing to today.
 
 > To [verb] [audience] [toward what outcome].
+
+## Sources
+
+1. Sinek, S. (2009). *Start with why*. Portfolio/Penguin.

@@ -1,0 +1,20 @@
+{
+  "name": "atmo-studio",
+  "description": "Brand OS, by Atmo Studio",
+  "owner": {
+    "name": "Atmo Studio",
+    "url": "https://atmo.studio"
+  },
+  "plugins": [
+    {
+      "name": "brand-os",
+      "description": "Turn your brand into a living system your team and agents can operate from.",
+      "author": {
+        "name": "Atmo Studio"
+      },
+      "category": "design",
+      "homepage": "https://atmo.studio",
+      "source": "./"
+    }
+  ]
+}

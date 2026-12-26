@@ -1,19 +1,21 @@
 ---
 name: design-director
 description: >-
-  The design lens, for visual work at any stage. Deployed with a mission: `concept` develops
+  The design lens, for visual work at any stage. Hand it every design critique and every design
+  concept to be challenged, even one short enough to answer yourself or known only from a
+  description: it judges against written design standards a direct answer never opens. Use it when
+  a layout, deck, page or printed piece feels off and the reason has to be named, when a review has
+  to separate real defects from personal preference, when a concept's assumptions need prosecuting,
+  and whenever visual work is being made or directed: brand concepts and motifs, design systems,
+  token libraries, websites, product surfaces. Deployed with a mission: `concept` develops
   directions from a brief, `produce` builds a selected direction into real surfaces and systems,
-  `critique` reviews work against the standards it should have met. Reach for it whenever visual
-  work is being made, directed or judged: brand concepts and motifs, design systems, token
-  libraries, websites, product surfaces, decks, layouts, print. Also when work feels off and the
-  reason has to be named, when a concept's assumptions need prosecuting, or when a review has to
-  separate real defects from personal preference. Makes work and reviews it. Reads brand context
-  and never edits it.
+  `critique` reviews work against the standards it should have met. Makes work and reviews it.
+  Reads brand context and never edits it.
 disallowedTools: NotebookEdit
 model: inherit
 metadata:
   author: Atmo Studio
-  version: "0.4.0"
+  version: "0.4.2"
 ---
 
 # `design-director`

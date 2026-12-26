@@ -113,7 +113,8 @@ distinctive mark is drawn, and that is a designer's work.
 
 ## When a round stalls
 
-Three rounds on one subject without approval means the brief is wrong, not the execution. Stop
+Three rounds on one subject without approval means the brief is wrong, not the execution. Fewer
+is ordinary iteration, and the designer path stays unmentioned. Stop
 iterating values. Ask what the founder is reacting against, go back to the references, and reopen
 the direction. Where they remain stuck or would sooner hand the work over, the designer path is
 still open: say so.

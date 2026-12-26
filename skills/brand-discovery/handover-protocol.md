@@ -44,7 +44,7 @@ Before writing anything, assemble:
   conversational state not yet reflected in the knowledge base: working candidates
   discussed but not confirmed (`working-candidate:`), decisions made in conversation
   that aren't written yet (`decision-pending:`), the state of an in-progress
-  interview: which round, what was asked, what the user said
+  interview: which question or round, what was asked, what the user said
   (`interview-state:`), and open questions or flags (`open-question:`).
   Key-value bullets, not freeform prose. May be empty.
 - **dimensions-skipped** — any dimensions the user explicitly skipped this session

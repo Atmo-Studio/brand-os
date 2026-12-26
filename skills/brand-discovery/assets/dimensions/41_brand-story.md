@@ -7,19 +7,47 @@ status: not-started
 
 # Brand Story
 
-The best brand communication tells the customer's story, not the brand's. The brand acts as a guide. This structure gives every brand communication just enough of a shared narrative skeleton.
+A brand story makes the customer the hero and the brand their guide. This page follows Donald Miller's StoryBrand framework, which tells that story in seven parts (Miller, 2017), then adapts it for a homepage, a pitch and social content.
 
 ## The 7-Part Structure
 
-| Element | This brand's version |
-|---|---|
-| The character | [Who the customer is and what they want] |
-| The problem | [External / internal / philosophical] |
-| The guide (us) | [Our empathy + our authority] |
-| The plan | [The clear 3-step path we offer] |
-| Call to action | [Direct CTA + transitional CTA] |
-| Success | [What their life looks like after] |
-| Failure | [What's at stake if they don't act] |
+### The character
+
+[Who the customer is and what they want]
+
+### The problem
+
+**External.** [What is going wrong]
+
+**Internal.** [How it feels to them]
+
+**Philosophical.** [Why it shouldn't be this way]
+
+### The guide (us)
+
+**Empathy.** [How we understand the problem]
+
+**Authority.** [Why they can trust us to solve it]
+
+### The plan
+
+1. [First step]
+2. [Second step]
+3. [Third step]
+
+### Call to action
+
+**Direct.** [The main action to take]
+
+**Transitional.** [A smaller step for someone who isn't ready]
+
+### Success
+
+[What their life looks like after]
+
+### Failure
+
+[What's at stake if they don't act]
 
 ## Homepage narrative structure
 
@@ -41,4 +69,14 @@ How the story spine manifests in short-form content: what the hook is, who the c
 
 ## How to use this page
 
-Before writing anything of substance, identify: (1) Who is the character, (2) What problem are we acknowledging, (3) How does our plan resolve it? If those three aren't clear, the content isn't ready to write.
+Settle three questions before writing.
+
+1. Who is the character in this piece?
+2. What problem does it acknowledge?
+3. How does the plan resolve it?
+
+Then start from the narrative closest to the format: homepage, pitch or social. If a question has no answer yet, work on that first.
+
+## Sources
+
+1. Miller, D. (2017). *Building a StoryBrand*. HarperCollins Leadership.

@@ -15,7 +15,7 @@ license: MIT
 compatibility: The sheet needs Node.js 18 or later, and a Chromium-family browser to print the PDF. Without either, the skill says what it could not make. Figma is optional.
 metadata:
   author: Atmo Studio
-  version: "0.4.1"
+  version: "0.4.2"
 ---
 
 # brand-library
@@ -66,6 +66,13 @@ together and where their brand stands in it.
 | `brand/tokens/` | Everything outside `brand/tokens/src/` |
 | `brand/standards.html`, `brand/standards.pdf`, the Figma sheet | Yes |
 
+## Handing off to a designer
+
+At any step, a founder who asks to hand the work to a designer gets it. Stop where you are, read
+`../visual-identity/references/handoff.md`, and follow it. The brief carries whatever the kit holds
+at that point: what is decided, what is built, and what is still open. Raise the option only where
+Step 2 says to. After that, the founder reaches for it.
+
 ## Step 1: Show the map, and find the route
 
 1. **Resolve storage** by following `../brand-discovery/references/storage-resolution.md` §1–3,
@@ -101,6 +108,7 @@ together and where their brand stands in it.
 
 | What you find | Route | Start at |
 |---|---|---|
+| `decisions.md` on the designer path, with no `## Delivery` | **Handed off.** Say where the handoff is and ask whether the designer's work has arrived. Where it has not, stop: building parts the designer is about to deliver is work thrown away. Offer none of that work in its place, from this skill or `visual-identity`. A founder who wants it back will say so | Step 2, once it arrives |
 | `decisions.md` approved, tokens built | **Just decided.** The founder saw the rounds and is not asked again | Step 4 |
 | A designer's finished files: a design file, a guidelines document, logo and font files | **Arrived finished** | Step 2 |
 | An established brand: a live site, a codebase, logo and font files, or a body of work, with no system around it | **Established** | Step 2 |
@@ -134,13 +142,18 @@ decided, never to redecide it.
    idea that makes the brand recognizable, and how much of a surface each color takes.
 3. **Start `brand/decisions.md`** from `../visual-identity/assets/decisions.template.md`, with
    `Path: existing`. Record what was read and where from. Finish its color, type and logo sections
-   after the tokens exist, so they name tokens and not values. **Where it already exists on the
-   designer path,** keep it, its `Path: designer` and its `## Handoff`, and add a `## Delivery`
-   section instead: what arrived, where from, and the date.
+   after the tokens exist, so they name tokens and not values. On the **Established** route,
+   tell the founder once, when you start it, that they can hand the work to a designer at any step by
+   asking. On the **Arrived finished** route, never say so, in the opening message or after it: a
+   designer has just delivered. **Where it already exists on the designer path,** keep it, its `Path: designer` and its `## Handoff`, and add a
+   `## Delivery` section instead: what arrived, where from, and the date.
 4. **On the designer path, check the delivery against the handoff.** Go down `## Handoff → What to
    deliver` and mark each item delivered, partly delivered or missing. Tell the founder what is
    missing, a drawn mark above all, and ask whether it is still coming or dropped. Record each
-   answer in `## Open`. A missing item is never filled in here without the founder's say.
+   answer in `## Open`. A missing item is never filled in here without the founder's say. Where the
+   work was handed off mid-flow, what `## Handoff → Decided` lists stays as recorded, unless the
+   founder let the designer revisit it and the delivery changes it: that is a reopened decision,
+   and item 7 below covers it.
 5. **Copy the files into `brand/assets/`:** `logo/`, `fonts/`, `motifs/`, `images/`, each made only
    when it holds a file. Copy, never move: the founder's originals stay where they were.
 6. **Name what is missing.** Where the brand has no decision for a part the kit needs, a type scale,
@@ -224,9 +237,10 @@ and scans all four.
    line where it would otherwise repeat another's: under `copy.roles.<role>` when the role shares a
    name with a key the boards read, such as `nav`. Where a motif draws a ticket line or a figure,
    fill `copy.ticket`, `copy.figure` and `copy.figureUnit` with real facts. The sheet never shows
-   placeholder copy. **Where Taglines and Brand Story are both empty,** ask the founder for one
+   placeholder copy, and a value that reads `Open` is unanswered: ask for it. **Where Taglines and Brand Story are both empty,** ask the founder for one
    hero line, the sentence a visitor reads first, and the label of the primary action. Write the
-   hero line as an Active Taglines row with the context "Website hero", and the label under
+   hero line as an Active Taglines row with "Website hero" under `Where it runs`
+   (`Context / Campaign` on older pages), and the label under
    Messaging Pillars → `## Calls to action`. Where that section is missing, report it and name the
    heading the founder adds; never create it. Then fill `copy.display` and `copy.cta` from them.
 4. **Art that holds words.** Read the text in every SVG under `brand/assets/motifs/` and any

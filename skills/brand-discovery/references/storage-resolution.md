@@ -63,10 +63,11 @@ Every adapter's `list-dimensions` asserts, before returning: exactly 11 dimensio
 
 ## Consumer invariants
 
-Five rules binding every read-only consumer of a brand space: `brand-filter`, `on-voice`, `brand-brief`. Each of those skills points here rather than restating them, and its own Architecture Rules carry only what is specific to it.
+Six rules binding every read-only consumer of a brand space: `brand-filter`, `on-voice`, `brand-brief`. Each of those skills points here rather than restating them, and its own Architecture Rules carry only what is specific to it.
 
 - **All reads go through the storage contract** — operations by name (`list-dimensions`, `read-dimension`), via the adapter resolved in §1 or §2. No backend mechanics in a consumer skill.
 - **The knowledge base is read-only.** Never `write-dimension`, never `set-status`, never touch structure. `write-document` is the only write a consumer makes against the brand space, and whether it fires automatically or on request is the calling skill's own rule.
 - **No setup work.** Never scaffold a space, never deploy the Storage Architect. Setup belongs to `brand-discovery` and `workspace-setup`.
 - **Locator lock.** Once resolved, the storage and locator hold for the session, and every read runs against that exact locator: no re-resolution, no silent redirects. Distinct brands are distinct spaces and never mix.
 - **Never hardcode the ID prefix.** Reference dimensions by name or Order number; the prefix is user-configured. See §4.
+- **A placeholder is not content.** Bracketed template text and numbered stubs, such as an unused `ICP 3` tab, are blanks. Never quote one or score against it.

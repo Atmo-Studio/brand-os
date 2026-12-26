@@ -7,27 +7,32 @@ status: not-started
 
 # Messaging Pillars
 
-The 3–5 core claims this brand repeats across every channel, with proof and expressions to make them credible.
+Messaging pillars are the few claims a brand repeats everywhere, usually three to five. Each one comes from the brand's positioning and carries its own proof. The channel expressions show how one claim changes shape for a homepage, a sales call, a social post or an email.
 
-*When writing a social post, an email, or a pitch, pick the pillar it belongs to and let the proof points and expressions below guide the register.*
+### Pillar 1: [Pillar 1 headline]
 
-### Pillar 1: [Headline]
+[Pillar 1 in one sentence: the claim in its clearest, most portable form]
 
-**One-liner:** [One-sentence version of this pillar: the claim in its clearest, most portable form.]
+**Proof points**
 
-**Proof points:**
+*2–3 specific, provable facts or examples that back this claim.*
 
-- [2–3 specific, provable facts or examples that back this claim]
+- [Pillar 1 proof]
 
-**Channel expressions:**
+**Channel expressions**
 
-[How this pillar shows up on the homepage, in a sales deck, in a social post, in a cold email. Same claim, different register.]
+*Same claim, different register.*
 
-### Pillar 2: [Headline]
+- **Homepage:** [Pillar 1 homepage line]
+- **Sales:** [Pillar 1 sales line]
+- **Social:** [Pillar 1 social line]
+- **Cold email:** [Pillar 1 cold email line]
+
+### Pillar 2: [Pillar 2 headline]
 
 *[Same structure. 3 pillars default, expandable to 5.]*
 
-### Pillar 3: [Headline]
+### Pillar 3: [Pillar 3 headline]
 
 *[Same structure.]*
 
@@ -41,4 +46,10 @@ The labels on the brand's actions, each with the reader it is for. Evergreen, li
 
 ## How to use this page
 
-Audit pillars with these questions: (1) Are these claims still differentiated? (2) Are the proof points still current? (3) Do they still connect to the positioning?
+Start here when writing a post, an email or a pitch.
+
+1. Pick the one pillar the piece belongs to.
+2. Choose the proof that fits the reader.
+3. Adapt the channel expression for where it will run.
+
+Review the pillars when the brand grows or its audience shifts. Each claim should still be distinct from competitors', backed by current proof, and tied to the positioning.

@@ -7,9 +7,7 @@ status: not-started
 
 # Competitive Landscape
 
-Where the brand sits relative to alternatives, and what whitespace it can own.
-
-> **Note** — If a live positioning map exists (FigJam or similar), link it here. What's captured on this page is the written analysis of what the map reveals. Findings feed directly into Brand Positioning.
+A competitive landscape shows who else a customer could choose, how those alternatives work, and which ground is still open. If a positioning map exists (FigJam or similar), link it below. This page explains what the map shows, and its findings feed into Brand Positioning.
 
 ## The Map
 
@@ -29,4 +27,8 @@ What territory is overcrowded, and why? Where is the whitespace? What appears ow
 
 ## How to use this page
 
-Update whenever a new player enters the space or makes a significant move. Revisit the strategic read at least once a quarter.
+Update this page when a competitor appears, closes or changes direction, and review it every quarter.
+
+1. Add or edit the competitor in the table, and move it on the map if there is one.
+2. Reread the strategic read against the change.
+3. If it no longer holds, update Brand Positioning too.

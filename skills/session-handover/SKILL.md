@@ -13,7 +13,7 @@ description: Closes out a working session. It files what the session learned whe
 license: MIT
 metadata:
   author: Atmo Studio
-  version: "0.4.1"
+  version: "0.4.2"
 ---
 
 # `session-handover`
@@ -65,7 +65,7 @@ they do, they win:
 | Question | Default when the workspace is silent |
 |---|---|
 | Where session logs go | `memory/sessions/` |
-| Its own log template | `assets/session-log-template.md` |
+| Its own log template | `assets/session-log-template.md`, in the folder this `SKILL.md` was loaded from |
 | Where live work is tracked | No tracker. The log's `## Next Session` carries it |
 | Where facts get filed | Ask where it belongs only if no home is obvious; hold it in the log meanwhile |
 | Whether the session commits its own files | It doesn't. Hand the user a commit command |
@@ -150,6 +150,11 @@ Name it `YYYY-MM-DD_[topic-slug].md`, using `topic-slug` if a caller passed one,
 four words of kebab-case for the main topic. Take today's date from the context or the environment,
 never from the user.
 
+Read the template once, by its full path. Never search the user's project for the default one or guess
+at install folders. Where you can't tell which folder this skill loaded from, write the log without it,
+under these headings: What happened, Decisions, Tried and dropped, Checked, Filed, Held, Open
+questions, Handover hygiene, Next Session.
+
 Write it to the workspace's log folder with the template, creating the folder if it's missing. Omit
 any section with nothing to say. With no file write available, print the log in a code block labeled
 with the path it belongs at, then carry on.
@@ -160,9 +165,10 @@ Once written, check that every link in it resolves. Write the missing file or dr
 
 ## 5. Write the resume prompt
 
-**Write one whenever a thread is left open** that a next session would pick up. When several are,
-write it for the thread this session spent most of its time on and name the rest under Still open.
-When every thread closed, write none.
+**Write one when the work this session did is unfinished:** a next task or an open decision still
+waits on it. When several of its threads are, write it for the one this session spent most of its
+time on and name the rest under Still open. When this session's work is finished, write none, even
+if a thread it didn't work on is still open: that thread goes in the user's lines in Step 6.
 
 The user pastes it as their first message and reads it before they send it. Labeled parts let them
 check it at a glance and edit one part without rewriting the rest.
@@ -216,8 +222,8 @@ Three things, in this order, and nothing after them.
    whole prompt, where a blockquote drags its `>` markers along. It goes last because the user copies
    from the end of the message.
 
-   With no prompt, close with: `No resume prompt: every thread this session opened is closed.` Saying
-   so tells the user the step ran and found nothing open, rather than leaving them to wonder whether
-   it was skipped.
+   With no prompt, close with: `No resume prompt: the work this session did is finished.` Saying so
+   tells the user the step ran and found nothing left in this session's work, rather than leaving
+   them to wonder whether it was skipped.
 
 No commentary about the handover itself. The close should end the session, not reopen it.

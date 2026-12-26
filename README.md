@@ -1,109 +1,116 @@
+<div align="center">
+
 # Brand OS
 
-Brand OS is a modular brand operating system. It structures brand intelligence across the tools founders already use, so the brand becomes something the team can speak with, filter decisions through, and create from at scale. A living system that compounds as the brand grows.
+**A living brand that grows with you.**
 
-This version ships the brand's foundation, its first working layer and its visual identity: workspace configuration, a knowledge base built through guided discovery, skills that put the brand to work in daily decisions and content, and a brand folder any person or agent can build from.
+[![Latest release](https://img.shields.io/github/v/release/Atmo-Studio/brand-os?label=release&labelColor=444444&color=1f1f1f)](https://github.com/Atmo-Studio/brand-os/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/Atmo-Studio/brand-os/total?label=downloads&labelColor=444444&color=1f1f1f)](https://github.com/Atmo-Studio/brand-os/releases)
+[![Stars](https://img.shields.io/github/stars/Atmo-Studio/brand-os?style=flat&label=stars&labelColor=444444&color=1f1f1f)](https://github.com/Atmo-Studio/brand-os/stargazers)
+[![License](https://img.shields.io/github/license/Atmo-Studio/brand-os?label=license&labelColor=444444&color=1f1f1f)](./LICENSE)
 
 ![Brand OS](docs/brand-os_hero_2x1.png)
 
----
+</div>
+
+Brand OS is a modular brand operating system. It structures brand intelligence across the tools you already use into a shared system of principles, rules, and behaviors your team and agents can act on to create campaigns, assets, and product experiences.
+
+It starts with a guided interview that captures what your brand stands for in a knowledge base you own. Your agents work from that knowledge base to weigh decisions, write in your brand's voice, and shape a visual identity any person or agent can build from.
+
+## Install
+
+In Claude Code, run both commands:
+
+```
+/plugin marketplace add Atmo-Studio/brand-os
+/plugin install brand-os@atmo-studio
+```
+
+To receive new releases automatically, open `/plugin`, choose **Marketplaces**, then **atmo-studio**, and enable auto-update.
+
+<details>
+<summary><strong>Claude desktop app and Cowork</strong></summary>
+
+Open **Customize**, then **Plugins**. Choose **Add marketplace**, enter `Atmo-Studio/brand-os`, and install Brand OS from it. Turn on **Sync automatically** to receive new releases.
+
+</details>
+
+<details>
+<summary><strong>Manual install, for any agent</strong></summary>
+
+Download the source code from the [latest release](https://github.com/Atmo-Studio/brand-os/releases/latest), unzip it, and copy what's inside into your agent's configuration folder (`.claude/` for most). Keep the folders together so the skills can reach their writing rules in `STYLE.md`.
+
+To update, copy `skills/`, `agents/`, `expertise/` and `STYLE.md` again. Keep your own `SOUL.md`, and your own `STYLE.md` if you wrote one.
+
+</details>
+
+<details>
+<summary><strong>Update by hand in Claude Code</strong></summary>
+
+Run both commands in your terminal, in this order:
+
+```
+claude plugin marketplace update atmo-studio
+claude plugin update brand-os@atmo-studio
+```
+
+</details>
+
+<details>
+<summary><strong>Move from a file to the marketplace</strong></summary>
+
+Remove the Brand OS you installed from the file, so you don't run two copies. Then install it again with the steps above. Your brand stays where it is, in your own storage.
+
+</details>
+
+## Get started
+
+Open a session and tell your agent:
+
+1. **"Set up my workspace."** Your agent builds a home for each of your projects, one at a time.
+2. **"Run brand discovery."** You talk through your brand one question at a time. Stop at the end of any section and pick up there next time.
+3. **"Write this in our brand voice."** Your agent writes from the brand you documented. Ask "Does this fit our brand?" or "Build my visual identity" next.
+
+**Starting a new workspace?** Copy [`SOUL.md`](https://github.com/Atmo-Studio/brand-os/blob/main/SOUL.md) into your agent's workspace instructions before you begin.
+
+**Already have a workspace?** Leave `SOUL.md` out. Your own `CLAUDE.md` or `AGENTS.md` takes precedence.
 
 ## Modules
 
+Brand OS is a complete agent workspace. Each module adds a layer to it, and every layer draws on the same brand.
+
 ### Core
 
-The brand's base layer. Core configures your agent workspace, sets the brand's personality, and maintains continuity across sessions. You start here. The brand becomes present, responsive, and yours.
+Start here. Core sets up a workspace for your projects and gives your agent a personality and a way of working. Each session closes with a log, and a prompt for the next one when there's work left, so your work carries forward without being explained twice.
 
-*Skills: workspace-setup, agent-persona, session-handover*
-
-&nbsp;
+**Skills:** `workspace-setup`, `agent-persona`, `session-handover`
 
 ### Memory
 
-Your brand intelligence begins compounding. Memory is the brand's living record across eleven dimensions, held in the knowledge base. New hires onboard from it. Agents read from it. You stop re-explaining everything from scratch.
+Your brand's living record. A guided interview documents the brand across eleven dimensions, from purpose and positioning to voice, in storage you own. New hires onboard from it and agents read from it, so the brand no longer depends on you being there to explain it.
 
-*Skills: brand-discovery*
-
-*Resources: [Knowledge Base](https://www.notion.com/templates/brand-knowledge-base?clientBuildTarget=client)*
-
-*Connections: Notion*
-
-&nbsp;
+**Skills:** `brand-discovery`<br>
+**Resources:** [Knowledge Base](https://www.notion.com/templates/brand-knowledge-base?clientBuildTarget=client)<br>
+**Connections:** Notion, optional
 
 ### Worldview
 
-The brand develops conviction and starts acting on it. Worldview runs on the knowledge base: filter any decision through the documented brand, generate content in its voice, and package brand context for a designer, a collaborator, or another AI tool. The instincts you carry become judgment your team can use without you in the room.
+Your brand develops conviction. Test a campaign or a partnership against what you've documented, write in the brand's voice, and brief a designer or another AI tool with the context they need. The judgment you carry becomes something your team can use when you're not in the room.
 
-*Skills: brand-filter, on-voice, brand-brief*
-
-&nbsp;
+**Skills:** `brand-filter`, `on-voice`, `brand-brief`
 
 ### Identity
 
-The brand takes a visible form. Identity turns what the knowledge base holds into color, type, motifs and motion, each decided with you in rounds you can see. It then assembles a brand folder: a design standard in Google Labs' DESIGN.md format, a token library your code can install, and a standards sheet generated from those tokens. An identity a designer already made is packaged the same way, as it was delivered.
+Your brand takes a visible form. You settle color, type, motifs and motion in rounds you can see, and they come together in a brand folder with a token library, a DESIGN.md and a standards sheet. Designers, developers and agents all build from that one source. If a designer already made your identity, it's kept exactly as it is.
 
-*Skills: visual-identity, design-tokens, design-md, brand-library*
-
-*Agents: design-director*
-
-*Connections: Figma, optional*
+**Skills:** `visual-identity`, `design-tokens`, `design-md`, `brand-library`<br>
+**Agents:** `design-director`<br>
+**Connections:** Figma, optional
 
 ---
 
-## Getting Started
+See what's new in the [changelog](./CHANGELOG.md). Brand OS is free to use, modify, and build on under the [MIT license](./LICENSE).
 
-You need an agent environment that supports skills (`.claude/skills/` or equivalent). The knowledge base lives in the storage you choose: Notion or a local markdown folder.
+Built by [Atmo Studio](https://atmo.studio).
 
-Brand OS runs on any harness that supports the Agent Skills format. Claude-specific features (AskUserQuestion widgets, MCP connections) are optional enhancements with a documented fallback.
-
-### Option A: Cowork plugin (Claude desktop app)
-
-**[Download the latest release](https://github.com/Atmo-Studio/brand-os/releases/latest)** — grab the `.plugin` asset.
-
-Drag `brand-os.plugin` into Cowork's plugin browser or use **Install from file**. Skills load automatically. Skip to [Set up the Knowledge Base](#set-up-the-knowledge-base).
-
-### Option B: Universal (manual)
-
-Copy the contents of the Brand OS folder into your agent's configuration folder, `.claude/` for most harnesses, so `skills/` lands in its skills directory and `SOUL.md` and `STYLE.md` sit beside it. Keep the layout: the skills read their writing rules from `STYLE.md` two folders up, so a skill copied or linked on its own can't reach them. It tells you so, links the file and names where to save it. If your workspace already keeps its own `STYLE.md`, the skills read that one instead.
-
-Brand OS also ships a baseline agent character in `SOUL.md`. If you don't already have your own agent workspace, copy `SOUL.md` into your agent's workspace-level context so the skills have a personality layer to run on. If you already have a CLAUDE.md/AGENTS.md of your own, skip this: your setup takes precedence and the skills layer on top.
-
-**workspace-setup** will detect which mode you're in and adapt accordingly.
-
-### Connect Notion
-
-Add the Notion MCP to your agent settings. Most harnesses have a first-party MCP settings menu. Search for "Notion" and follow the prompts.
-
-Only if your agent has **no** built-in Notion connector, add the Notion MCP server (`@notionhq/notion-mcp-server`) to *your agent's own* MCP config, using a token from [notion.so/my-integrations](https://www.notion.so/my-integrations).
-
-> ⚠️ **Do not create a `.mcp.json` file inside the plugin folder.** Some agents auto-load it, and a config with a placeholder token will silently override a Notion connection you already have working, breaking it with no obvious cause. Configure Notion in your agent's own settings, not in the plugin.
-
-### Set up the Knowledge Base
-
-→ [Open the Knowledge Base template](https://www.notion.com/templates/brand-knowledge-base?clientBuildTarget=client)
-
-Press **Duplicate** to add it to your Notion workspace. You don't need to copy any IDs by hand. **brand-discovery** finds the database, verifies it, and records the ID for you.
-
-### Start
-
-Run **workspace-setup** to configure your agent environment (optional if you already have one). Then run **brand-discovery** to connect your storage and begin building your brand's memory. Once the knowledge base is complete, the Worldview skills run on it: **brand-filter**, **on-voice**, and **brand-brief**. When you are ready for the brand's look, run **visual-identity**. It starts from what discovery recorded and ends in a `brand/` folder in your project.
-
-The Identity skills build and check their files with Node.js 18 or later, and print the standards sheet with a Chromium-family browser such as Chrome. Where either is missing, the skill says what it could not make and carries on.
-
----
-
-## Changelog
-
-See [CHANGELOG.md](./CHANGELOG.md) for full release notes.
-
----
-
-## About
-
-Built by [Atmo Studio](https://atmo.studio). Brand OS is an Atmo product.
-
-Stuck, or need something Brand OS doesn't cover? Email hello@atmo.studio.
-
-## License
-
-**MIT** — see [LICENSE](./LICENSE). Free to use, modify, and build on.
+Have a question or a feature request? Email [hello@atmo.studio](mailto:hello@atmo.studio).

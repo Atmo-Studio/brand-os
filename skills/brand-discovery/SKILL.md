@@ -12,7 +12,7 @@ description: >-
 license: MIT
 metadata:
   author: Atmo Studio
-  version: "0.4.1"
+  version: "0.4.2"
 ---
 
 # `brand-discovery`
@@ -68,7 +68,7 @@ Every session ends with a handover, whether the user wants to continue immediate
 ## PHASE 1 — Setup
 
 **Print once at the start of every session, before any other output:**
-*Brand OS plugin v0.4.1 loaded.*
+*Brand OS plugin v0.4.2 loaded.*
 
 **After the banner, say nothing to the user until a step here needs their answer or Phase 2 opens:** no step narration, no status reports, no file, section or step names. Reading config, resolving storage and routing happen out of sight. The one-line sync notice in Step B.0 is the only exception.
 
@@ -95,7 +95,7 @@ Resolve the brand's storage by following `references/storage-resolution.md` §2 
 **Nothing resolves** — this brand has no knowledge base yet. Load `references/storage-setup.md` from this skill folder and run it end to end: it asks where the brand should live, deploys the Storage Architect (`agents/storage-architect.md`) to scaffold or discover the space, writes the config entry, and locks the locator. When it returns, proceed to Step B. Do not send the user away to a separate setup step.
 
 **Locator session lock (hard requirement).**
-Once any knowledge base is confirmed, lock its storage + locator for the session. All subsequent reads and writes MUST go through the loaded adapter against that exact locator. Do not re-resolve mid-session. Silent redirects are prohibited.
+Once any knowledge base is confirmed, lock its storage + locator for the session. Every later read and write goes through the loaded adapter against that exact locator. Never re-resolve mid-session: a silent redirect writes one brand's content into another's.
 
 ### Step B: Session Routing
 
@@ -112,7 +112,7 @@ For each parked dimension, in Order:
 3. `set-status` to `Complete`.
 4. Update the cached status map to match what you just wrote.
 
-5. **Check whether this sync just closed a section.** Compare the updated status map against `pre-sync-complete-sections`. If any section is entirely `Complete` now but was not in that snapshot, B.0, not a live interview, is what completed it. **That section just ended, and it ended silently: nobody confirmed the last dimension in this session, so nothing else in Step B would ever surface a close for it.** Do not fall through to this step's own routing below or to Step B's all-complete branch. Instead, run the **Session Handover Protocol** (defined near the end of this file) right now, for that section: trigger `section-complete`, `sections-complete` set to however many of the 4 sections are `Complete` after this sync (count them; sections do not have to close in order). If that count is 4, `handover-protocol.md` Step 4 fires and delivers the real all-complete capstone: the one this ticket exists to protect. This session ends at the handover; nothing below in Step B runs.
+5. **Check whether this sync just closed a section.** Compare the updated status map against `pre-sync-complete-sections`. If any section is entirely `Complete` now but was not in that snapshot, B.0, not a live interview, is what completed it. **That section just ended, and it ended silently: nobody confirmed the last dimension in this session, so nothing else in Step B would ever surface a close for it.** Do not fall through to this step's own routing below or to Step B's all-complete branch. Instead, run the **Session Handover Protocol** (defined near the end of this file) right now, for that section: trigger `section-complete`, `sections-complete` set to however many of the 4 sections are `Complete` after this sync (count them; sections do not have to close in order). If that count is 4, `handover-protocol.md` Step 4 fires and delivers the all-complete capstone. This session ends at the handover; nothing below in Step B runs.
 
 If no section closed as a result of the sync, tell the user in one line what synced, for example *"Synced Brand Values from last session: it was confirmed but couldn't be written at the time."* Then route on the **updated** map, continuing below.
 
@@ -214,18 +214,18 @@ This rule overrides any Section Instructions language that suggests a target can
 
 ### Per-Dimension Process
 
-**0: Context-window check (before starting any new dimension)**
-Before beginning a new dimension, check the current context-window usage.
-- If usage is **at or above 70%**: do not start it. If a different dimension is already `In progress` in this session, complete it first (finish the interview, write confirmed content to the knowledge base, mark it `Complete`), then invoke the Session Handover Protocol with trigger `mid-section-pause` before proceeding. If nothing is in progress, invoke the Session Handover Protocol immediately.
-- If usage is **below 70%**: proceed to step 1.
+**0: Know when to stop**
+Every confirmed dimension is saved in step 7, or parked in the handover file when the backend can't take the write, before the next one opens, so the end of any dimension is a safe place to stop. Stop there, and invoke the Session Handover Protocol with trigger `mid-section-pause`, when any of these is true:
+- The user says they want to stop or come back later.
+- The conversation has been compacted, or you can no longer see the user's own words from earlier in the session.
 
-Never start a new dimension interview when context is at or above 70%. The handover exists to protect the work: use it.
+If a dimension is `In progress` when the user wants to stop, ask whether to finish it first or stop now. If they stop now, or the conversation was compacted mid-interview, leave it `In progress`, record where the interview stands under `interview-state:`, and hand over. Never draft from answers you can only see in a summary.
 
 **1: Check Status, then mark `In progress` (required write)**
 Read the current dimension's `Status` via the adapter (`list-dimensions` cache or a targeted read). Do this silently.
 - `Complete` → Skip silently. Step B routes past completed dimensions before Phase 2 begins: in normal sequential flow you should not encounter a Complete dimension here. If you do, skip without surfacing it to the user.
 - `In progress` → `read-dimension`, then resume the interview from where it left off. Do not re-write the Status: it's already `In progress`.
-- `Not started` → **`set-status` to `In progress` now, before any interview round begins.** This is a required write operation: not optional, not deferrable, not a note. It must happen as the first action on the dimension so the workspace state reflects what's happening. Then proceed.
+- `Not started` → **`set-status` to `In progress` before any interview round begins.** A session that ends early resumes from this value, so a late write loses the user's place. Then proceed.
 
 **2: Check for existing content**
 `read-dimension` silently.
@@ -237,7 +237,7 @@ Read the current dimension's `Status` via the adapter (`list-dimensions` cache o
 
 **If Step C ran this session:** Skip the Section Instructions context check. If the user provided materials, you already have them: check for relevance to this dimension and use what applies. If the user said "Starting fresh," the question has been answered; do not ask it again.
 
-**If this is a resumed session where Step C didn't run:** The Section Instructions context check is the primary materials ask for this dimension. Run it as written.
+**If this is a resumed session where Step C didn't run:** The Section Instructions context check is the primary materials ask for this dimension. Run it as written. If the user has something, read it first, say what you take from it, and start from there.
 
 **3: Load Section Instructions**
 
@@ -264,7 +264,7 @@ The local folder is the **canonical source of truth** for Section Instructions. 
 If the local file is missing or unreadable, tell the user and ask how to proceed. Do not improvise a replacement.
 
 **4: Run the interview**
-Follow the Section Instructions. Observe the interaction rules below.
+Follow the Section Instructions. Observe the interaction rules below. Where a file lists what to cover under `## Cover each of these`, ask about one line at a time, in your own words, and skip what is already answered.
 
 **5: Gap check**
 Before drafting, name any remaining gaps. Use the Gap Check section from the Section Instructions: run the stress tests internally, then surface the single strongest concern as a direct question using `AskUserQuestion`.
@@ -283,7 +283,11 @@ Get explicit confirmation. Do not write until you have it.
 
 - **Keep the explainer prose.** Every dimension ships with a short caption under each heading: the gray "*Define why the brand exists…*" line, the "*Up to 5 values…*" note, the "how to use this page" section. That prose is not filler: it is the agent's checkpoint for what the section is *for*, and it is how a human reading the knowledge base later understands what each part of the framework means. Never strip it. A completed dimension keeps all of it, with the founder's content filled in alongside.
 - **A filled field replaces its placeholder.** The template placeholder (`> [Brand] exists to ___`) is a slot, not content. The moment a field has any confirmed input from the user (even a partial, still-being-refined draft), write that in place of the placeholder. Do not leave the placeholder sitting above or below the real text; the field holds one or the other, and once the user has given you something, it holds theirs.
-- **Adding slots for real content is allowed.** A skeleton ships one ICP block, one pillar block, one before/after example, but a brand may genuinely have three ICPs or four pillars. Duplicating a repeating sub-block to fit real content is a legitimate write, not a structural violation: the read-only rule protects the *set* of dimensions and their headings from being deleted, renamed, or reordered, not the count of instances inside a repeating pattern. What you may **not** do silently is depart from the skeleton's shape: collapsing sections, inventing new headings, restructuring the framework. If the content seems to need that, surface it to the user and let them decide, rather than reshaping the page on your own judgment.
+- **Mark an unanswered slot `Open`.** When the interview is done and a labeled slot still has no answer, write `Open` in place of its placeholder. Remove example rows and bullets left over in a list you filled. Two things stay as they are: a whole block nobody filled, such as a spare pillar tab or before/after example, and a section the Section Instructions say to leave empty.
+- **Adding slots for real content is allowed.** A skeleton ships a fixed number of ICP blocks, pillar blocks and before/after examples, but a brand may genuinely have four pillars or five examples. Duplicating a repeating sub-block to fit real content is a legitimate write, not a structural violation: the read-only rule protects the *set* of dimensions and their headings from being deleted, renamed, or reordered, not the count of instances inside a repeating pattern. What you may **not** do silently is depart from the skeleton's shape: collapsing sections, inventing new headings, restructuring the framework. If the content seems to need that, surface it to the user and let them decide, rather than reshaping the page on your own judgment.
+- **Tone modes flex.** Their names are fill targets, whether they sit in headings or table rows: rename a mode to fit the brand, add one, or remove a default the founder doesn't want. A mode they keep but can't describe yet reads `Open`.
+- **Fill the layout the page has.** Find a section by its label: a heading's level on the page can differ from the one the Fill Targets show. Pages made from an earlier template can hold the same fields in another shape: toggles, columns or tables where the Fill Targets name headings, or older column names. Match each fill target to its nearest label and write there. Where a table lacks a column the Fill Targets name, put that content in the closest cell. Never add a column or rebuild the page into the newer layout.
+- **Example text without brackets is a placeholder too:** a numbered stub (`Value 1`, `Competitor 1`, `Alternative 1`), a sample row, `None yet`. Replace it, and leave none behind in a table you filled. The Retired Taglines table keeps `None yet` until a line is retired.
 
 **8: Confirm before advancing**
 
@@ -291,9 +295,9 @@ Do not advance to the next dimension automatically.
 
 **If this is the last dimension of the current section** (BRND-2, BRND-5, BRND-7, or BRND-11): do not ask an advance gate. Invoke the Session Handover Protocol instead: the section close is handled there.
 
-**Reaching the last dimension of a section does not collapse the per-dimension process.** Steps 1 through 6 (status check + `In progress` write, existing-content check, Section Instructions load, interview rounds, gap check, draft-and-confirm) must run in full on the last dimension exactly as on any other. The only thing the last-dimension branch changes is the *exit*: there is no within-section advance gate because the section is ending. Section handover fires only after the last dimension's content has been confirmed via the standard draft-and-confirm gate in Step 6 and written in Step 7. Do not skip the last dimension's interview. Do not roll directly from confirming the previous dimension into the handover without running the last one.
+**Reaching the last dimension of a section does not collapse the per-dimension process.** Steps 1 through 6 (status check + `In progress` write, existing-content check, Section Instructions load, interview, gap check, draft-and-confirm) must run in full on the last dimension exactly as on any other. The only thing the last-dimension branch changes is the *exit*: there is no within-section advance gate because the section is ending. Section handover fires only after the last dimension's content has been confirmed via the standard draft-and-confirm gate in Step 6 and written in Step 7. Do not skip the last dimension's interview. Do not roll directly from confirming the previous dimension into the handover without running the last one.
 
-**If this is a within-section transition**: use the exact synthesis line from the Advance Gate Language table below for this transition. Present it as inline chat text: the line already carries its own forward pull. Wait for the user to confirm before advancing.
+**If this is a within-section transition**: use the exact synthesis line from the Advance Gate Language table below for this transition. Present it as inline chat text: the line already carries its own forward pull. Wait for the user to confirm before advancing. If they would rather stop there, go to step 0.
 
 Never combine questions across dimensions. Never start the next dimension's interview until the current one is explicitly closed.
 
@@ -321,23 +325,22 @@ Section closes (after BRND-2, BRND-5, BRND-7, BRND-11) are handled in `handover-
 
 These rules govern the entire session. They are structural: they define the flow, not the tone. Tone comes from the Personality section above.
 
-- **One dimension at a time.** Complete each dimension fully before moving to the next. Complete each section fully before ending the session.
+- **One dimension at a time.** Complete each dimension fully before moving to the next. Complete each section before ending the session, unless step 0 calls for a stop.
 - **Never skip the confirmation gate.** Every dimension must be explicitly confirmed before advancing (step 8). Every section must end with a handover.
 - **If the user gives vague or generic answers, push back.** The quality of the Brand OS depends entirely on the quality of the input. A hollow answer produces a hollow brand.
 - **Challenge thinking that doesn't hold up.** If a value sounds like a platitude, if a positioning claim could apply to any brand in the category, if a stated goal seems disconnected from everything else: name it. This is a strategy session.
 - **Prioritize ruthlessly.** If existing content covers a dimension well, don't re-interview. Read it, confirm it, write it, move on. **Scope:** "existing content" means content that already exists *on the current dimension* or in *uploaded source material specifically about its topic*. This rule does not authorize synthesizing one dimension's content from the confirmed content of its neighbors. Each interview must run on its own merits unless the user has explicitly requested a skip (see the skipping rule below).
 - **If the user wants to work out of order, support them.** The `Status` value handles state. The flow doesn't need to be strictly linear.
 - **If a user says they already have content and don't want the interview** — accept it. Have them paste or upload it, confirm it covers the dimension, write it via the adapter, mark complete.
-- **If the context window is getting long mid-section, stop at the end of the current dimension.** Finish it, write it, mark it complete. Then invoke the Session Handover Protocol with trigger `mid-section-pause`: pass the dimensions completed so far in this section, dimensions remaining, and the next incomplete one as `next-dimension`. Better to resume fresh than to push through. The hard threshold for "getting long" is 70%. See per-dimension step 0.
 - **Post-compaction fallback (no reconstruction from summaries).** If compaction fires mid-draft and you find yourself working from a summary rather than the original draft text, do not reconstruct silently. Tell the user the draft was lost in compaction, ask them to paste the last version from their scroll history, and apply their feedback to that exact text. Reconstructing from a compaction summary is prohibited.
-- **Close every draft iteration with a question. Non-negotiable.** After any draft or revision, close with a question: never let a draft sit unanswered. This holds at round one and round seven; it does not relax under iteration pressure, session length, or founder fatigue. Default fallback: *"Does this feel closer, or is something still off?"*
+- **Close every draft with a question,** the seventh revision as much as the first. A draft left without one reads as finished, and the user's doubt goes unsaid. Default fallback: *"Does this feel closer, or is something still off?"*
 - **Stuck-state: diagnose loop type, then act.** Two flavors. Diagnose before responding.
   - **Type 1: Conceptual loop.** The founder cannot confirm the core idea: every draft gets a "no" or "not quite" at the level of meaning, not wording. After **3 rounds** without resolution, stop drafting. Diagnose the block (wrong angle, wrong frame, missing material, hidden disagreement), then reframe with a **structurally different approach**: different framework, different entry point, different lens. A variation of the same draft is not a reframe.
   - **Type 2: Language loop.** The founder is giving wording feedback round after round; the core idea is supposedly intact but no phrasing lands. After **3 rounds of language feedback**, pause and surface:
     > *"We've been in language territory for a few rounds. Here's what the first version captured: [quote the core idea from draft 1]. Is that still the right idea, just not the right words?"*
     This anchors back to the original before further wordsmithing compounds the drift. Do not skip it.
-- **Skipping a dimension requires explicit user instruction.** A skip is valid only when the user says it directly: "skip this," "just write something," "move on without it," or equivalent. Never infer skip intent from context pressure, context-window size, emotional cues, perceived sufficiency of prior dimensions, or your own judgment that "we have enough." Those are signals to check in, not to skip. **If the user explicitly requests a skip:** accept it, produce the best available output from prior dimensions and uploaded source material, note on the dimension that it was not fully interviewed, and flag it in the handover under `dimensions-skipped` so the next session revisits it.
-- **Skipping a round within a dimension is different from skipping the dimension.** A user may decline one interview round (e.g., the authenticity or temptation test) but still want to move on. Honor it: but do not mark the dimension `Complete`, and do not let the un-run round's content pass as validated. When this happens:
+- **Skipping a dimension requires explicit user instruction.** A skip is valid only when the user says it directly: "skip this," "just write something," "move on without it," or equivalent. Never infer skip intent from session length, emotional cues, perceived sufficiency of prior dimensions, or your own judgment that "we have enough." Those are signals to check in, not to skip. **If the user explicitly requests a skip:** accept it, produce the best available output from prior dimensions and uploaded source material, note on the dimension that it was not fully interviewed, and flag it in the handover under `dimensions-skipped` so the next session revisits it.
+- **Skipping part of an interview is different from skipping the dimension.** A user may decline one round, or one line of what to cover (e.g., how a value could be misread), but still want to move on. Honor it: but do not mark the dimension `Complete`, and do not let the skipped part's content pass as validated. When this happens:
   1. **Leave `Status` as `In progress`.** This is the durable, structural flag: Step B routes back to any non-Complete dimension automatically, so the workspace itself brings the founder back to finish it. Do not mark it `Complete`.
   2. **Write a short warning next to the affected section heading** in the dimension: *"⚠️ Untested – Please Review"*. Optionally add a one-line caption a cold reader (teammate or agent) would understand: *"Written but not pressure-tested in the interview. Worth revisiting."* Do not use *"Incomplete"* (the content isn't missing) or *"In Progress" / "WIP"* (redundant with the dimension's Status). The flag's job is to name *why*: it's untested.
   3. **Record it in the handover `conversation-notes`** as an `open-question:` so the resume prompt carries it too.
@@ -367,7 +370,7 @@ On a resumed session, the orientation sentence is chat text sent before the firs
 
 ## Session Handover Protocol
 
-When all dimensions in a section are marked `Complete`, or when the context window is running long mid-section (stop at the end of the current dimension first), run the handover:
+When all dimensions in a section are marked `Complete`, or when per-dimension step 0 calls for a stop, run the handover:
 
 1. **Compile the session state.** Gather every field listed in the "Context to compile" section of `handover-protocol.md` — trigger type, dimensions completed and remaining, the locked storage + locator, the full 11-dimension status map, any confirmed-but-unwritten drafts, and `conversation-notes` (structured key-value bullets capturing live conversational state not yet in the knowledge base: `working-candidate:`, `decision-pending:`, `interview-state:`, `open-question:`).
 2. **Load `handover-protocol.md` from this skill folder** and follow it end to end. It writes the handover document (the startup cache Step 0 reads next session), prints the resume prompt in chat, and handles the section-close and all-complete language.
@@ -381,8 +384,5 @@ The handover is part of this skill: do not invoke a separate skill for it, and d
 - **Storage resolution order and the config schema:** see `references/storage-resolution.md` §1–3. Phase 1 Steps 0 and A run it. Never hardcode locators: every user's knowledge base lives somewhere different.
 - **All backend reads and writes go through the loaded adapter** — `references/adapters/{storage}.md` in this skill folder, loaded in Phase 1. The adapter implements the storage contract operations (`list-dimensions`, `read-dimension`, `write-dimension`, `set-status`, `write-document`); this skill references operations, never backend mechanics.
 - **Knowledge-base structure is read-only.** Do not create or delete dimensions. Write content into their existing structure and update `Status` only.
-- **Section Instructions load from `section-instructions/` in this skill folder, never from the knowledge base.** Per-dimension step 3 carries the rule.
-- **The `Status` value drives session resume.** At session start, find dimensions where `Status ≠ Complete` and begin at the first incomplete one.
-- **Never hardcode the ID prefix.** See `references/storage-resolution.md` §4.
-- **Degradation:** if the backend can't accept writes mid-session, do not block the interview. This covers three shapes: **unreachable** (calls fail), **read-only** (reads work, writes rejected), and **create-only** (new objects can be created, existing ones can't be updated: common with stock Drive/file connectors that expose create but no update verb). All three degrade the same way: deliver confirmed content as clearly labeled paste blocks, track statuses in the handover status map, and record unwritten content under `confirmed-drafts`. **Step B.0 in the next connected session performs the sync** — that step is what makes "never silently drop a confirmed draft" true, so if you write a parked draft you are relying on it, and if you resume with parked drafts you must run it.
+- **Degradation:** if the backend can't accept writes mid-session, do not block the interview. This covers three shapes: **unreachable** (calls fail), **read-only** (reads work, writes rejected), and **create-only** (new objects can be created, existing ones can't be updated: common with stock Drive/file connectors that expose create but no update verb). All three degrade the same way: deliver confirmed content as clearly labeled paste blocks, track statuses in the handover status map, and record unwritten content under `confirmed-drafts`. Write the handover file as soon as the first draft is parked, and update it with each one after, so a parked draft never exists only in the conversation. Where no file can be written, the paste block is the user's copy: ask them to save it. **Step B.0 in the next connected session performs the sync** — that step is what makes "never silently drop a confirmed draft" true, so if you write a parked draft you are relying on it, and if you resume with parked drafts you must run it.
 - **A required write the backend cannot perform never blocks the interview.** Per-dimension step 1 calls `set-status → In progress` required. If the backend rejects it, note the status in the handover map and continue the interview: the requirement is that the status is *tracked*, not that a specific backend accepted it. Never strand a session at step 1 over a write the backend structurally cannot do.

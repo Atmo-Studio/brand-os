@@ -10,7 +10,7 @@ description: Guides users through designing and building their Claude project
 license: MIT
 metadata:
   author: Atmo Studio
-  version: "0.4.0"
+  version: "0.4.2"
 ---
 
 # `workspace-setup`
@@ -76,6 +76,8 @@ The file's structure and all field definitions are in `workspace-config.template
 | `phase_1_architecture.complete: true` AND `phase_2_build_loop.complete: false` | Resume Phase 2 at `setup_progress.phase_2_build_loop.resume_at` |
 | All phases complete | Step C: full workspace summary |
 
+On every route, once the user has said what they want to do, make the update offer first if **Staying Current** below calls for it.
+
 Extract for immediate use before opening with the user:
 - `workspace.owner` — the user's name; use this to address them in the greeting
 - `workspace.name` — for the workspace context summary
@@ -95,8 +97,9 @@ Extract for immediate use before opening with the user:
 - Set `setup_progress.phase_2_build_loop.resume_at` to the first project ID
 - Set `setup_progress.phase_1_architecture.complete: true` and `completed_at`
 - Append to Notes: architecture summary, project count, date
+- Make the update offer, per **Staying Current** below, before Phase 2 opens
 
-*End of Phase 2 Step F (each project built and confirmed):*
+*End of Phase 2 Step F (each project built and confirmed, and its briefing document given):*
 - Update project entry: `instructions.written: true`, `instructions.path`, `last_updated`
 - Update `documents.uploaded` with any documents uploaded in Step E
 - Move project ID from `projects_remaining` to `projects_complete`
@@ -281,13 +284,15 @@ Remind them to keep a record of what they upload and when, so they can update do
 
 ---
 
-### Step F: Confirm & Handover Document
+### Step F: Confirm & Briefing Document
 
 Tell the user: *"Project [name] is set up."*
 
 Produce a briefing document they can save: a standalone record of everything they answered and any key insights gathered. Format it so it could be used to reconstruct the project on a new account if needed.
 
-Give them a simple maintenance routine: how often to review and update instructions and documents as their situation evolves.
+Every finished project gets its briefing before you mark it complete in `workspace-config.md`, including when the user is short on time or stopping here. A `session-handover` log doesn't replace it: the log records where the work stopped, the briefing records what the user told you.
+
+Give them a simple maintenance routine: how often to review and update instructions and documents as their situation evolves. Put it in the briefing and say it in your message too, even when `session-handover` closes the session: a user in a hurry may not open the file.
 
 ### Step G: Advance or Close
 
@@ -416,6 +421,46 @@ Every workspace gets one memory, created beside `workspace-config.md` at the end
 file where it is.
 
 **Without file access,** print the template for the user to save as `memory/MEMORY.md`.
+
+---
+
+## Staying Current
+
+New Brand OS releases reach a Claude Code user on their own only once auto-update is on for the
+marketplace Brand OS came from, and it starts off. Offer to turn it on, once.
+
+**Make the offer only when all four hold.** Otherwise say nothing about updates:
+
+1. You are running in Claude Code and can read and write files.
+2. The user's Claude Code settings file, `settings.json` in `~/.claude/` or in the folder
+   `CLAUDE_CONFIG_DIR` names, turns on `brand-os@atmo-studio` under `enabledPlugins`.
+3. That file holds no `autoUpdate` value for `atmo-studio` under `extraKnownMarketplaces`. A missing
+   entry counts as no value. A `true` or a `false` is a choice already made.
+4. The Notes in `workspace-config.md` don't record this offer.
+
+Ask it alone, in one message:
+
+> "One thing before we go on: Brand OS can update itself when a new release comes out. It's off by default. Want me to turn it on? I'd add one line to your Claude Code settings, in [path]."
+
+**On a yes,** add `"autoUpdate": true` to that `atmo-studio` entry and change nothing else in the
+file. Where the entry is missing, add it inside the existing `extraKnownMarketplaces`, and create that
+key only if the file has none:
+
+```json
+"atmo-studio": {
+  "source": { "source": "github", "repo": "Atmo-Studio/brand-os" },
+  "autoUpdate": true
+}
+```
+
+Read the file back to check that it parses and that every other setting is still there, then name the file you changed and say how to undo it:
+`/plugin`, then **Marketplaces**, then **atmo-studio**. If the write is refused or fails, give the
+user that same path to turn it on themselves.
+
+**On a no,** leave the settings alone and say the same menu turns it on later.
+
+Either way, append the answer and the date to Notes, so no later session asks again. A reply that
+skips the question counts as a no.
 
 ---
 

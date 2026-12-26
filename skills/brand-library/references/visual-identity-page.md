@@ -21,7 +21,7 @@ being the source of truth and points at it.
 | Section | Holds |
 |---|---|
 | Phase line | `Phase: delivered`, and today's date |
-| Source of Truth | One line: the identity lives in the `brand/` folder, and `brand/DESIGN.md` is the standard. Then where the design file is, if there is one |
+| Source of Truth | The sentence saying what a visual identity is, kept. Then one line: the identity lives in the `brand/` folder, and `brand/DESIGN.md` is the standard. Then where the design file is, if there is one |
 | Concept | The core idea, in the one sentence `core-idea.md` opens with |
 | Personality → Visual Bridge | Kept. Any line the design proved wrong is corrected, and says so |
 | Decided Constraints | The anchor decisions by name, one line each: the brand color and its rule, the typefaces, the identity approach. No values: "Read `brand/DESIGN.md`" |
@@ -30,6 +30,7 @@ being the source of truth and points at it.
 | Guardrails | The guardrails, checked against the delivered identity. These outlive everything else on the page |
 | Direction Forks | Each fork, then how it resolved and why |
 | Assets | One line pointing at `brand/assets/manifest.md` |
+| How to use this page | Kept |
 
 The whole page reads in about a minute. Anything longer belongs in the folder.
 

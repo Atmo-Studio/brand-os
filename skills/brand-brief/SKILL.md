@@ -12,7 +12,7 @@ description: >-
 license: MIT
 metadata:
   author: Atmo Studio
-  version: "0.4.1"
+  version: "0.4.2"
 ---
 
 # `brand-brief`
@@ -86,7 +86,7 @@ The gaps list is a feature, not an apology. It tells the reader exactly where th
 - Language that carries the meaning (positioning statement, values and their "doesn't mean" columns, ICP voice lines, vocabulary rules, tagline principles) is quoted verbatim, never paraphrased.
 - **A quote is whole or it isn't a quote.** Never trim words out of quoted material to make it fit. If the full quote is too long for the space, drop it and compress its substance into your own prose instead: anything inside quotation marks matches the source word for word. A shortened quote is the one compression a reader can't detect.
 - Everything else is compressed but traceable: a reader holding the brief and the knowledge base side by side should find every claim.
-- Anything the knowledge base doesn't say stays out. No inferred brand attributes, no filled-in blanks, no invented examples. Where a section would be useful but its dimension is empty, the section says *Not yet defined* and moves on.
+- Anything the knowledge base doesn't say stays out. No inferred brand attributes, no filled-in blanks, no invented examples. Where a section would be useful but its dimension is empty, or the field reads `Open`, the section says *Not yet defined* and moves on.
 - Provisional content carries its flag inline, briefly: *(provisional, still in review)*.
 
 **5: Visual constraints (designer and agent presets).** Render dimension 32's decided constraints as a distinct section:

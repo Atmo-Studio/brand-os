@@ -52,11 +52,15 @@ Update the page's content blocks within its existing heading structure. Never cr
 
 So: `read-dimension` first, locate each placeholder string, and replace **only** those strings, one targeted edit per field. Whatever the host's Notion tooling calls it, the shape you want is search-and-replace against exact existing text (`update_content` / `content_updates`), not a full-body write (`replace_content`). If the only available tool replaces whole pages, treat the backend as create-only and degrade per the contract rather than overwriting the skeleton.
 
-**Match the escaped form.** Notion's fetch returns placeholders escaped: `> \[Brand\] exists to .`, not `> [Brand] exists to ___`. A search string built from the skeleton file rather than from what fetch actually returned will silently match nothing and no-op. Read first, copy the exact returned string, replace that.
+**Match the escaped form.** Notion's fetch returns placeholders escaped: `> \[Brand\] exists to \_\_\_\_\_\_.`, not `> [Brand] exists to ___`. A search string built from the skeleton file rather than from what fetch actually returned will silently match nothing and no-op. Read first, copy the exact returned string, replace that.
 
-**Check for synced blocks before writing.** Template pages may wrap their fields in Notion **synced blocks**. A synced block original propagates every edit to each of its references anywhere in the workspace, and the Brand OS template already renders content through synced references on its home page, so this is live, not hypothetical. If a field you are about to write sits inside a `<synced_block>` original, you are editing every copy of it. Either write knowingly, or surface it to the user and let them decide. Never discover this after the fact.
+**Give every edit text that occurs once.** Empty rows and empty paragraphs are identical, so a search for one can match several places. In a table, replace the example row together with the empty rows under it. For an empty paragraph, start the edit at the caption above it and write that caption back unchanged. In an older layout whose blocks repeat the same empty slots, such as three customer profiles, replace one whole block at a time, from its title down, and write back every label, caption and callout in it.
 
-Detection is deterministic from `fetch` output: a `<synced_block url="…#anchor">` marker whose URL page-ID equals **the page you're writing to** is an *original hosted here* (edits fan out to its references elsewhere); a URL pointing at a *different* page is a *reference* (the original lives on that other page, and editing here still propagates there). Both cases mean a write reaches content outside this dimension: treat either as "surface before writing." A plain field with no `<synced_block>` wrapper is safe to write normally.
+**Adding or leaving a tab.** For a fourth pillar, insert a new `<tab>` after the last one, copying its structure. Leave the placeholders in an unused tab.
+
+**Check for synced blocks before writing.** Template pages may wrap their fields in Notion **synced blocks**. A synced block original propagates every edit to each of its references anywhere in the workspace, and the Brand OS template already renders content through synced references on its home page, so this is live, not hypothetical. If a field you are about to write sits inside a synced original, you are editing every copy of it. Either write knowingly, or surface it to the user and let them decide. Never discover this after the fact.
+
+The tag in `fetch` output says which it is. `<synced-block url="…#anchor">` is an *original hosted here* (edits fan out to its references elsewhere). `<synced-block-reference url="…">` is a *reference* (the original lives on the page its URL names, and editing here still propagates there). Some Notion tools write both as `<synced_block>`: there, a URL naming the page you're writing to means an original, and any other page a reference. Both cases mean a write reaches content outside this dimension: treat either as "surface before writing." A plain field with neither wrapper is safe to write normally.
 
 ### `set-status`
 Update the row's `Status` property: `In progress` when a dimension's interview begins, `Complete` when confirmed content is written. Canonical values match Notion's status options directly.
@@ -83,7 +87,7 @@ Notion supports the full canonical element vocabulary natively:
 | callout | callout block |
 | toggle | toggle block |
 | quote | quote block |
-| parallel blocks | column blocks (e.g. one column per messaging pillar) |
+| parallel blocks | tabs, one per customer profile or messaging pillar |
 | external embed | embed block (FigJam/Figma), or a link if embedding fails |
 
 ---

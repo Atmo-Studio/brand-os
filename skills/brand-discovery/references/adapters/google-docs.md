@@ -106,7 +106,7 @@ Preserve the Notion template's formatting as closely as Docs allows, reaching fo
 | callout | **single-cell (1×1) table** with a bold label: reads as a boxed note, like Notion's callout |
 | toggle | plain trailing section under a `How to use this page` H3 (Docs has no collapse) |
 | quote | indented italic paragraph |
-| parallel blocks | **single-row table, one column per block** — preserves Notion's side-by-side pillar layout |
+| parallel blocks | messaging pillars: **single-row table, one column per pillar**; customer profiles: stacked, one heading per profile |
 | external embed | a labeled link paragraph (no live embeds) |
 
 ---

@@ -7,7 +7,7 @@ status: not-started
 
 # Taglines
 
-Taglines are the sharpest compression of the brand's positioning and pillars into language that travels. Unlike pillars, which are durable and structural, taglines cycle. They're built for campaigns, contexts, and moments.
+A tagline is a short line that carries the brand's positioning into a campaign or a channel. Taglines come and go, while the claims behind them stay in Messaging Pillars. Each line below names the pillar it comes from.
 
 > **Tagline principles**
 > - A tagline is not a mission statement. It's a punch, not an explanation.
@@ -17,12 +17,14 @@ Taglines are the sharpest compression of the brand's positioning and pillars int
 
 ## Active Taglines
 
-| Tagline | Pillar | Context / Campaign | In Use Since |
+| Tagline | Pillar | Where it runs | Since |
 |---|---|---|---|
 | | | | |
 
 ## Retired Taglines
 
-| Tagline | Context / Campaign | Why Retired |
-|---|---|---|
-| | | |
+Move a line here when it stops running.
+
+| Tagline | Pillar | Where it ran | Retired | Why |
+|---|---|---|---|---|
+| *None yet* | | | | |

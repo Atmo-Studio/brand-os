@@ -1,5 +1,30 @@
 # Changelog
 
+## v0.4.2 — Marketplace & Automatic Updates
+
+### New
+
+**Install Brand OS once and receive updates automatically.** Brand OS now has its own marketplace, which Claude Code, the Claude desktop app and Cowork can install from. Turn on updates there once, and new releases come to you. Installed from a file? The [README](https://github.com/Atmo-Studio/brand-os#install) shows how to switch without ending up with two copies.
+
+**Let `workspace-setup` turn on automatic updates for you.** Claude Code leaves them off for any marketplace outside Anthropic's own. `workspace-setup` asks once, changes the setting only if you say yes, and tells you which file it changed.
+
+### Improvements
+- **`session-handover`'s resume prompt now follows only the work the session leaves unfinished.** A session that finished its own work no longer ends on a prompt for an older thread it never touched. That thread is listed with what's waiting on you.
+- **`visual-identity` and `brand-library` now let you bring in a designer at any step.** You used to choose that path once, at the start. Now the brief is written from wherever the work stands, and the designer's work is checked against it.
+- **`design-director` now takes your design critiques when you ask for one directly.** Describe a layout that feels off, and the review is held to written design standards. Before, your agent often answered from general knowledge.
+- **`brand-discovery` now treats the end of every dimension as a safe place to stop.** Each one you confirm is saved before the next opens, even when your storage can't be written to, so you can stop there and pick up later.
+- **`brand-discovery`'s interview guides are now shorter and better at leading the conversation.** Your agent asks in its own words and skips what you've already answered. The brand pages it writes hold more of what's specific to you.
+- **`brand-discovery` now marks what you haven't answered as `Open`.** Example text no longer stays behind in a section you've finished, so you can see what's left to decide. Your copy, briefs and brand kit treat anything marked `Open` as undecided.
+- **The Notion [Knowledge Base](https://www.notion.com/templates/brand-knowledge-base?clientBuildTarget=client) template is easier to read and fill in.** Customer profiles and messaging pillars each open in their own tab, and shorter guidance explains what a page is for and how to use it. Clearer labels show your agent where each answer goes.
+- **`brand-discovery`, `on-voice` and `brand-library` now work with the template's new layouts.** If you already have a copy of the template, it keeps its layout and the skills use it as it is.
+- **`brand-discovery`'s local pages are clearer to read and use.** Each opens by explaining what it covers, and the how-to notes are numbered steps. Four pages cite the published framework they follow.
+- **Your agent no longer announces when it switches between thinking and building.** If you already use `SOUL.md`, recopy it, carry your own `Core Character` across, then run `agent-persona` again to add the current `Engagement Mode` section.
+
+### Fixed
+- **`session-handover` now opens its log template straight from its own folder in the plugin.** It used to know the file's name but not where to find it, so your agent sometimes went searching through your project and other folders on your computer. If it can't tell where the plugin is installed, it writes the log from a built-in outline and doesn't search.
+- **`workspace-setup` now gives you a briefing document for every project you finish.** It sometimes skipped it when you stopped after a project. The briefing keeps your answers and a review routine in one place, so you can rebuild the project on a new account.
+- **`agent-persona` now tells you the version you have.** It said v0.2.3 whichever release was installed.
+
 ## v0.4.1 — Writing and Memory
 
 ### Improvements

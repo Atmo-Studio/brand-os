@@ -90,7 +90,7 @@ Everything is plain markdown:
 | callout | blockquote with bold label: `> **[Label]** — …` |
 | toggle | plain trailing `## How to use this page` section |
 | quote | blockquote |
-| parallel blocks | stacked sequentially, one `###` block per pillar |
+| parallel blocks | stacked sequentially, one heading block per customer profile or pillar |
 | external embed | a labeled markdown link |
 
 ---
